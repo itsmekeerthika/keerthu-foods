@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Keerthu Online Food Delivery - Authentic and premium Tamil Nadu food delivery platform. Order now.">
+  <title>Keerthu Online Food Delivery - Premium Tamil Nadu Cuisine</title>
+  
+  <!-- CSS Stylesheets -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= HEADER / GLASS NAV ================= -->
+  <nav class="navbar navbar-expand-lg glass-nav py-3">
+    <div class="container">
+      <a class="navbar-brand fw-extrabold font-premium text-primary fs-3 d-flex align-items-center gap-2" href="#home">
+        <i class="fa-solid fa-utensils"></i>
+        <span>Keerthu</span>
+      </a>
+      
+      <!-- Quick Location Selector -->
+      <div class="d-none d-md-flex align-items-center text-muted ms-3 me-auto">
+        <i class="fa-solid fa-location-dot text-primary me-2"></i>
+        <select class="form-select form-select-sm border-0 bg-transparent text-secondary fw-semibold cursor-pointer" style="width: 140px; box-shadow: none;">
+          <option>Chennai, TN</option>
+          <option>Madurai, TN</option>
+          <option>Coimbatore, TN</option>
+          <option>Trichy, TN</option>
+        </select>
+      </div>
+
+      <!-- Search Field (Header Quick Access) -->
+      <div class="search-box-header mx-3 d-none d-lg-block" style="width: 300px;">
+        <div class="input-group input-group-sm rounded-pill overflow-hidden border">
+          <span class="input-group-text bg-white border-0 text-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input type="text" id="global-search" class="form-control border-0" placeholder="Search for delicious food...">
+        </div>
+      </div>
+
+      <!-- Navigation Toggler -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars text-primary fs-4"></i>
+      </button>
+
+      <!-- Collapsible Links and Actions -->
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1 gap-lg-3">
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="#home" data-translate-key="home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="#menu" data-translate-key="menu">Menu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="#offers" data-translate-key="offers">Offers</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="#tracking" data-translate-key="tracking">Track Order</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="#profile" data-translate-key="profile">Profile</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold text-indigo" href="#admin" data-translate-key="admin">Admin</a>
+          </li>
+        </ul>
+
+        <!-- Action Items (Language, Theme, Cart Icon) -->
+        <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          
+          <!-- Multilingual Selection Dropdown -->
+          <div class="dropdown lang-dropdown">
+            <button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-pill" type="button" id="langDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-language me-1"></i> <span id="active-lang-label">EN</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="langDropdown">
+              <li><a class="dropdown-item" onclick="applyLanguage('en')">🇺🇸 English</a></li>
+              <li><a class="dropdown-item" onclick="applyLanguage('ta')">🇮🇳 தமிழ் (Tamil)</a></li>
+              <li><a class="dropdown-item" onclick="applyLanguage('hi')">🇮🇳 हिंदी (Hindi)</a></li>
+              <li><a class="dropdown-item" onclick="applyLanguage('ml')">🇮🇳 മലയാളം (Malayalam)</a></li>
+              <li><a class="dropdown-item" onclick="applyLanguage('te')">🇮🇳 తెలుగు (Telugu)</a></li>
+              <li><a class="dropdown-item" onclick="applyLanguage('kn')">🇮🇳 ಕನ್ನಡ (Kannada)</a></li>
+              <li><a class="dropdown-item" onclick="applyLanguage('ar')">🇸🇦 العربية (Arabic)</a></li>
+            </ul>
+          </div>
+
+          <!-- Light/Dark Mode Switcher -->
+          <button class="btn btn-sm rounded-circle border p-2 text-center" id="theme-toggler" style="width: 38px; height: 38px;" title="Toggle Theme">
+            <i class="fa-solid fa-moon text-primary" id="theme-toggle-icon"></i>
+          </button>
+
+          <!-- Heart Favorites Quick Badge -->
+          <a href="#profile" class="position-relative p-2 text-muted" title="Wishlist">
+            <i class="fa-regular fa-heart fs-5"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary wishlist-badge-count text-white" style="font-size: 0.65rem;">0</span>
+          </a>
+
+          <!-- Cart Badge Trigger -->
+          <a href="#cart" class="btn btn-primary-premium rounded-pill d-flex align-items-center gap-2">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="badge bg-white text-primary rounded-circle px-2 py-1 cart-badge-count" style="font-size: 0.75rem;">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN LAYOUT SPACE ================= -->
+  <main class="container py-4 my-2">
+
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="view-section active-view">
+      <!-- Hero Image Slider Banner -->
+      <div class="hero-slider-container mb-5">
+        <!-- Slide 1 -->
+        <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=80');">
+          <div class="hero-overlay text-white">
+            <div style="max-width: 550px;">
+              <h1 class="display-4 fw-extrabold mb-3 font-premium">Authentic Tamil Nadu Feast</h1>
+              <p class="lead mb-4 text-light">Indulge in rich Chettinad, Madurai Specials, and piping hot Dindigul Seeraga Samba Biryani made by master chefs.</p>
+              <a href="#menu" class="btn btn-primary-premium btn-lg">Order Now <i class="fa-solid fa-arrow-right-long ms-2"></i></a>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=1200&q=80');">
+          <div class="hero-overlay text-white">
+            <div style="max-width: 550px;">
+              <h1 class="display-4 fw-extrabold mb-3 font-premium">Soft & Crispy Dosa Varieties</h1>
+              <p class="lead mb-4 text-light">Melt-in-mouth golden ghee roasts and signature spicy Madurai Kari Dosa delivered straight to your door.</p>
+              <a href="#menu" class="btn btn-primary-premium btn-lg">Browse Menu <i class="fa-solid fa-arrow-right-long ms-2"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Navigation Carousel Slider -->
+      <div class="mb-5">
+        <h3 class="fw-bold mb-3 d-flex align-items-center gap-2">
+          <i class="fa-solid fa-layer-group text-primary"></i>
+          <span>Popular Categories</span>
+        </h3>
+        <div class="categories-scroller" id="categories-scroller-container">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+
+      <!-- Tamil Nadu Traditional Specialties Section -->
+      <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h3 class="fw-bold m-0 d-flex align-items-center gap-2">
+            <i class="fa-solid fa-award text-warning"></i>
+            <span>Tamil Nadu Traditional Specials</span>
+          </h3>
+          <a href="#menu" class="btn btn-outline-premium btn-sm" onclick="filterByCategory('traditional')">See All</a>
+        </div>
+        <div class="row g-4" id="traditional-specials-grid">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+
+      <!-- Rotating Advertisement slider Section -->
+      <div class="mb-5">
+        <h5 class="text-secondary fw-semibold mb-3">Trending Offers & Partner Ads</h5>
+        <div class="ad-carousel" id="sponsored-ads-carousel">
+          <div class="ad-slide active">
+            <div>
+              <span class="badge bg-danger mb-2">PARTNER PROMO</span>
+              <h5 class="fw-bold">Free Jigarthanda with Ambur Biryani Combo!</h5>
+              <p class="small text-muted mb-0">Applicable on orders above ₹350 this weekend.</p>
+            </div>
+            <a href="#menu" class="btn btn-sm btn-primary-premium px-4">Claim Now</a>
+          </div>
+          <div class="ad-slide">
+            <div>
+              <span class="badge bg-warning mb-2 text-dark">FESTIVAL BLOCKBUSTER</span>
+              <h5 class="fw-bold">Flat 25% Off on Salem Mango Specials & Sweet Boxes</h5>
+              <p class="small text-muted mb-0">Use code FESTIVAL20 at checkout today.</p>
+            </div>
+            <a href="#offers" class="btn btn-sm btn-primary-premium px-4">View Codes</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Referral Rewards Program Banner -->
+      <div class="glass-card p-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 mb-4">
+        <div class="d-flex align-items-center gap-3">
+          <i class="fa-solid fa-gift text-primary display-5 animate-float"></i>
+          <div>
+            <h5 class="fw-bold mb-1">Invite Friends & Earn Free Meals!</h5>
+            <p class="small text-muted mb-0">Receive ₹100 inside wallet points for every successful invite referral who places an order.</p>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <input type="text" readonly class="form-control form-control-sm text-center" value="keerthufood.in/ref-user78" style="max-width: 180px;">
+          <button class="btn btn-sm btn-primary-premium" onclick="showToast('Link Copied', 'Share it with your buddies!', 'fa-share-nodes')">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MENU VIEW -->
+    <section id="view-menu" class="view-section">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
+        <div>
+          <h2 class="fw-bold mb-1" data-translate-key="menu">Food Menu</h2>
+          <p class="text-muted small mb-0">Explore fresh local ingredients prepared with extreme love and sanitation standards.</p>
+        </div>
+
+        <!-- Filters Box Bar -->
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <!-- Veg Only Toggle Switch -->
+          <div class="form-check form-switch me-3 border rounded-pill py-2 px-4 bg-light">
+            <input class="form-check-input cursor-pointer" type="checkbox" role="switch" id="filter-veg-toggle" onchange="toggleVegOnly()">
+            <label class="form-check-label small fw-bold text-success cursor-pointer" for="filter-veg-toggle" data-translate-key="veg">Pure Veg</label>
+          </div>
+
+          <!-- Sorting Dropdown -->
+          <div class="dropdown">
+            <button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-pill py-2 px-3 fw-semibold" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-arrow-down-up-navigation me-1"></i> Sort By
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="sortDropdown">
+              <li><a class="dropdown-item" onclick="handleMenuSort('default')">Popularity</a></li>
+              <li><a class="dropdown-item" onclick="handleMenuSort('low-high')">Price: Low to High</a></li>
+              <li><a class="dropdown-item" onclick="handleMenuSort('high-low')">Price: High to Low</a></li>
+              <li><a class="dropdown-item" onclick="handleMenuSort('rating')">Customer Ratings</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Items Grid -->
+      <div class="row" id="menu-items-grid">
+        <!-- Populated dynamically by script.js -->
+      </div>
+    </section>
+
+    <!-- 3. PRODUCT DETAILS VIEW -->
+    <section id="view-product-details" class="view-section">
+      <a href="#menu" class="btn btn-sm btn-outline-secondary rounded-pill mb-4"><i class="fa-solid fa-arrow-left"></i> Back to Menu</a>
+      
+      <div class="row g-4">
+        <!-- Image & Description Panel -->
+        <div class="col-md-6">
+          <div class="glass-card">
+            <img src="" id="detail-image" class="w-100 object-fit-cover" style="height: 380px;" alt="">
+            <div class="p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="fw-bold m-0" id="detail-name">Food Name</h3>
+                <span class="badge bg-warning text-dark fs-6"><i class="fa-solid fa-star me-1"></i> <span id="detail-rating">5.0</span></span>
+              </div>
+              <p class="text-secondary" id="detail-desc">Detailed descriptions of ingredients and preparation method.</p>
+              
+              <div class="d-flex align-items-center gap-3 mt-4">
+                <h2 class="fw-bold text-primary mb-0" id="detail-offer-price">₹0</h2>
+                <h4 class="text-muted text-decoration-line-through mb-0" id="detail-orig-price">₹0</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customizations & Reviews Panel -->
+        <div class="col-md-6">
+          <!-- Customization List -->
+          <div class="glass-card p-4 mb-4">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-cubes text-primary me-2"></i> Customize Your Dish</h5>
+            
+            <div class="customization-option" data-add-price="30" onclick="toggleCustomization(this)">
+              <div>
+                <span class="fw-bold small d-block">Extra Traditional Salna Curry</span>
+                <span class="text-muted style-small" style="font-size:0.75rem;">Deep rich spicy gravy</span>
+              </div>
+              <span class="badge bg-light text-dark">+ ₹30</span>
+            </div>
+
+            <div class="customization-option" data-add-price="50" onclick="toggleCustomization(this)">
+              <div>
+                <span class="fw-bold small d-block">Double Chicken Lollipop Portion</span>
+                <span class="text-muted style-small" style="font-size:0.75rem;">Add extra crispy meat bits</span>
+              </div>
+              <span class="badge bg-light text-dark">+ ₹50</span>
+            </div>
+
+            <div class="customization-option" data-add-price="20" onclick="toggleCustomization(this)">
+              <div>
+                <span class="fw-bold small d-block">Extra Cream Coating / Ghee</span>
+                <span class="text-muted style-small" style="font-size:0.75rem;">Premium organic dairy topping</span>
+              </div>
+              <span class="badge bg-light text-dark">+ ₹20</span>
+            </div>
+
+            <div class="d-flex gap-3 mt-4">
+              <button class="btn btn-primary-premium flex-grow-1" onclick="addToCart(activeProductId, true)">Add to Cart Basket</button>
+              <button class="btn btn-outline-premium flex-grow-1" onclick="buyNow(activeProductId)">Buy Now</button>
+            </div>
+          </div>
+
+          <!-- Interactive Review Form -->
+          <div class="glass-card p-4">
+            <h5 class="fw-bold mb-3" data-translate-key="ratings">Reviews & Ratings</h5>
+            
+            <!-- User Reviews Feed -->
+            <div class="mb-4" id="reviews-list-container" style="max-height: 200px; overflow-y: auto;">
+              <!-- Populated by script.js -->
+            </div>
+
+            <!-- Add Review Section -->
+            <div class="border-top pt-3">
+              <h6 class="fw-bold small mb-2 text-primary">Leave a Review</h6>
+              <div class="row g-2 mb-2">
+                <div class="col-8">
+                  <input type="text" id="review-user-name" class="form-control form-control-sm" placeholder="Your Name">
+                </div>
+                <div class="col-4">
+                  <select id="review-rating" class="form-select form-select-sm">
+                    <option value="5">⭐⭐⭐⭐⭐</option>
+                    <option value="4">⭐⭐⭐⭐</option>
+                    <option value="3">⭐⭐⭐</option>
+                    <option value="2">⭐⭐</option>
+                    <option value="1">⭐</option>
+                  </select>
+                </div>
+              </div>
+              <textarea id="review-comment" class="form-control form-control-sm mb-2" rows="2" placeholder="Write comment details..."></textarea>
+              <button class="btn btn-sm btn-primary-premium" onclick="submitProductReview()">Submit Review</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CART VIEW -->
+    <section id="view-cart" class="view-section">
+      <h2 class="fw-bold mb-4" data-translate-key="cart">Your Basket Cart</h2>
+      
+      <div class="row g-4">
+        <!-- Cart Items List -->
+        <div class="col-lg-8">
+          <div class="glass-card p-4">
+            <div id="cart-items-container">
+              <!-- Populated dynamically by script -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing Summary Card -->
+        <div class="col-lg-4">
+          <div class="glass-card p-4 mb-3">
+            <h5 class="fw-bold mb-4 border-bottom pb-2">Order Pricing</h5>
+            
+            <!-- Promo Voucher Input -->
+            <div class="input-group mb-4">
+              <input type="text" id="promo-code-input" class="form-control form-control-sm text-uppercase" placeholder="Enter coupon (WELCOME50)">
+              <button class="btn btn-sm btn-primary-premium" onclick="applyPromoCode()">Apply</button>
+            </div>
+
+            <table class="table table-borderless small mb-4">
+              <tr>
+                <td class="text-secondary pb-0">Basket Subtotal:</td>
+                <td class="fw-bold text-end pb-0" id="cart-subtotal">₹0</td>
+              </tr>
+              <tr>
+                <td class="text-secondary pb-0">Promo Discounts:</td>
+                <td class="text-success text-end pb-0" id="cart-discount">-₹0</td>
+              </tr>
+              <tr>
+                <td class="text-secondary pb-0">GST Tax (18%):</td>
+                <td class="text-end pb-0" id="cart-gst">₹0</td>
+              </tr>
+              <tr>
+                <td class="text-secondary pb-0">Delivery Partner Charge:</td>
+                <td class="text-end pb-0" id="cart-delivery">₹0</td>
+              </tr>
+              <tr class="border-top">
+                <td class="fw-bold">Grand Total:</td>
+                <td class="fw-bold text-primary text-end fs-5" id="cart-grand-total">₹0</td>
+              </tr>
+            </table>
+
+            <a href="#checkout" class="btn btn-primary-premium w-100 text-center py-2" data-translate-key="checkout">Proceed to Checkout</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CHECKOUT VIEW -->
+    <section id="view-checkout" class="view-section">
+      <h2 class="fw-bold mb-4" data-translate-key="checkout">Secure Checkout</h2>
+      
+      <div class="row g-4">
+        <!-- Delivery Details Form -->
+        <div class="col-md-7">
+          <div class="glass-card p-4 mb-4">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-location-dot text-primary me-2"></i> Delivery Location Address</h5>
+            <div class="mb-3">
+              <textarea class="form-control" id="delivery-address-input" rows="3" placeholder="Enter full address, landmark, floor..."></textarea>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label small fw-bold">Contact Person</label>
+                <input type="text" class="form-control form-control-sm" value="Arun Swaminathan">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small fw-bold">Mobile Phone Number</label>
+                <input type="text" class="form-control form-control-sm" value="+91 98765 43210">
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Options -->
+          <div class="glass-card p-4">
+            <h5 class="fw-bold mb-3" data-translate-key="pay_method"><i class="fa-solid fa-credit-card text-primary me-2"></i> Payment Methods</h5>
+            
+            <div class="form-check border rounded p-3 mb-2 cursor-pointer d-flex align-items-center justify-content-between">
+              <div>
+                <input class="form-check-input ms-0 me-3" type="radio" name="paymentMethod" id="pay-gpay" value="UPI (Google Pay)" checked>
+                <label class="form-check-label fw-bold small" for="pay-gpay">Google Pay / PhonePe UPI</label>
+              </div>
+              <i class="fa-brands fa-google-pay text-primary display-6 m-0" style="font-size: 1.5rem;"></i>
+            </div>
+
+            <div class="form-check border rounded p-3 mb-2 cursor-pointer d-flex align-items-center justify-content-between">
+              <div>
+                <input class="form-check-input ms-0 me-3" type="radio" name="paymentMethod" id="pay-card" value="Credit/Debit Card">
+                <label class="form-check-label fw-bold small" for="pay-card">Credit or Debit Cards</label>
+              </div>
+              <i class="fa-regular fa-credit-card text-muted fs-4"></i>
+            </div>
+
+            <div class="form-check border rounded p-3 mb-2 cursor-pointer d-flex align-items-center justify-content-between">
+              <div>
+                <input class="form-check-input ms-0 me-3" type="radio" name="paymentMethod" id="pay-cod" value="Cash on Delivery">
+                <label class="form-check-label fw-bold small" for="pay-cod">Cash on Delivery (COD)</label>
+              </div>
+              <i class="fa-solid fa-hand-holding-dollar text-success fs-4"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkout Pricing Summary Side -->
+        <div class="col-md-5">
+          <div class="glass-card p-4">
+            <h5 class="fw-bold mb-3 border-bottom pb-2">Order Price Summary</h5>
+            <button class="btn btn-primary-premium w-100 py-3 fs-5 mt-3" onclick="placeOrder()">Place Confirm Order</button>
+            <p class="small text-muted text-center mt-3 mb-0">By placing this order you agree to our terms of sanitation and delivery charges.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BILLING & RECEIPT VIEW -->
+    <section id="view-billing" class="view-section">
+      <h2 class="fw-bold mb-4">Invoice Receipt Record</h2>
+      <div id="invoice-bill-container" class="mx-auto" style="max-width: 700px;">
+        <!-- Filled dynamically after order placement -->
+        <div class="text-center py-5 glass-card">
+          <i class="fa-solid fa-receipt text-muted fs-1 mb-3"></i>
+          <p class="text-secondary">Please place an order from the Checkout Page to generate invoices.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ORDER TRACKING VIEW -->
+    <section id="view-tracking" class="view-section">
+      <h2 class="fw-bold mb-4" data-translate-key="tracking">Live Order Tracking</h2>
+      
+      <div class="row g-4">
+        <!-- Status Timeline -->
+        <div class="col-lg-7">
+          <div class="tracker-wrapper">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-3">
+              <div>
+                <p class="small text-muted mb-0">Order Code:</p>
+                <strong class="text-primary" id="tracking-order-id">KFD-XXXX-X</strong>
+              </div>
+              <div class="text-end">
+                <p class="small text-muted mb-0">Estimated Delivery:</p>
+                <strong class="text-success" id="tracking-est-time">30 Mins</strong>
+              </div>
+            </div>
+
+            <!-- Stepper Timeline -->
+            <div class="tracker-timeline">
+              <div class="tracker-progress-line"></div>
+              
+              <div class="tracker-step active">
+                <div class="tracker-step-circle"><i class="fa-solid fa-list-check"></i></div>
+                <div class="tracker-step-title">Placed</div>
+              </div>
+              <div class="tracker-step">
+                <div class="tracker-step-circle"><i class="fa-solid fa-fire-burner"></i></div>
+                <div class="tracker-step-title">Cooking</div>
+              </div>
+              <div class="tracker-step">
+                <div class="tracker-step-circle"><i class="fa-solid fa-motorcycle"></i></div>
+                <div class="tracker-step-title">Shipped</div>
+              </div>
+              <div class="tracker-step">
+                <div class="tracker-step-circle"><i class="fa-solid fa-house-chimney-user"></i></div>
+                <div class="tracker-step-title">Arrived</div>
+              </div>
+            </div>
+
+            <!-- Live Scooter path animation widget -->
+            <div class="scooter-animation-box">
+              <div class="scooter-road"></div>
+              <div class="scooter-rider" id="live-scooter-rider">
+                <i class="fa-solid fa-motorcycle"></i>
+              </div>
+            </div>
+
+            <!-- Partner Contact Info -->
+            <div class="d-flex justify-content-between align-items-center border-top pt-4 mt-4">
+              <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle bg-light d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                  <i class="fa-solid fa-user-ninja text-primary fs-3"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">Selvam (Delivery Hero)</h6>
+                  <p class="small text-muted mb-0"><i class="fa-solid fa-star text-warning"></i> 4.9 Rating</p>
+                </div>
+              </div>
+              <a href="tel:+919876543210" class="btn btn-outline-premium rounded-circle p-2 text-center" style="width: 40px; height: 40px;"><i class="fa-solid fa-phone"></i></a>
+            </div>
+
+            <!-- Print Receipt Quick Trigger -->
+            <div class="mt-4 pt-3 border-top d-flex gap-2">
+              <a href="#billing" class="btn btn-sm btn-outline-premium flex-grow-1"><i class="fa-solid fa-receipt"></i> Show Tax Invoice</a>
+              <button class="btn btn-sm btn-danger flex-grow-1" onclick="cancelOrder()" data-translate-key="cancel_order">Cancel Order</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Support Chat widget mockup -->
+        <div class="col-lg-5">
+          <div class="glass-card p-4 d-flex flex-column" style="height: 480px;">
+            <h5 class="fw-bold border-bottom pb-2 mb-3"><i class="fa-solid fa-headset text-primary me-2"></i> Keerthu Support Assistant</h5>
+            
+            <!-- Message Feed -->
+            <div class="flex-grow-1 overflow-y-auto mb-3 pr-2" style="font-size: 0.85rem;">
+              <div class="mb-2 text-start">
+                <span class="badge bg-light text-dark p-2 d-inline-block text-wrap" style="max-width: 80%;">Hi Arun! Chef is preparing your Ambur Biryani. Do you want to add cooking instructions?</span>
+              </div>
+              <div class="mb-2 text-end">
+                <span class="badge bg-primary text-white p-2 d-inline-block text-wrap" style="max-width: 80%;">Yes, please make it spicy and add extra onion raita.</span>
+              </div>
+              <div class="mb-2 text-start">
+                <span class="badge bg-light text-dark p-2 d-inline-block text-wrap" style="max-width: 80%;">Sure! I've updated your preference tags with the kitchen chef.</span>
+              </div>
+            </div>
+            
+            <!-- Message Input -->
+            <div class="input-group">
+              <input type="text" class="form-control form-control-sm" placeholder="Type message details...">
+              <button class="btn btn-sm btn-primary-premium"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. OFFERS VIEW -->
+    <section id="view-offers" class="view-section">
+      <h2 class="fw-bold mb-4" data-translate-key="offers">Exclusive Offers & Promotions</h2>
+      
+      <div class="row g-4">
+        <!-- Interactive Scratch Card Game -->
+        <div class="col-md-5">
+          <div class="glass-card p-4 text-center">
+            <h4 class="fw-bold mb-1 text-primary">Play & Reveal Coupons</h4>
+            <p class="text-secondary small mb-4">Scratch the card below to win exclusive offers up to 50%!</p>
+            
+            <div class="scratch-card-game">
+              <div class="scratch-card-prize">
+                <h3 class="fw-bold">FESTIVAL20</h3>
+                <p class="small text-muted mb-0">Use code for flat 20% off!</p>
+              </div>
+              <canvas id="scratch-canvas" class="scratch-card-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Offers List Cards -->
+        <div class="col-md-7">
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="glass-card p-3 d-flex align-items-center gap-3" style="background: linear-gradient(135deg, rgba(255, 78, 80, 0.05) 0%, rgba(249, 212, 35, 0.05) 100%);">
+                <i class="fa-solid fa-fire-flame-curved text-danger display-6"></i>
+                <div class="flex-grow-1">
+                  <h5 class="fw-bold mb-1">Weekend Bonanza Combo</h5>
+                  <p class="small text-muted mb-0">Get up to ₹100 cashback using PhonePe wallet payments on traditional foods menu.</p>
+                </div>
+                <span class="badge bg-danger">TAMIL25</span>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="glass-card p-3 d-flex align-items-center gap-3">
+                <i class="fa-solid fa-cake-candles text-primary display-6"></i>
+                <div class="flex-grow-1">
+                  <h5 class="fw-bold mb-1">Daily Sweet Hour Special</h5>
+                  <p class="small text-muted mb-0">Buy Mysore Pak or Halwa and get Rasgulla portion free between 4 PM to 7 PM.</p>
+                </div>
+                <span class="badge bg-secondary">SWEETS100</span>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="glass-card p-3 d-flex align-items-center gap-3">
+                <i class="fa-solid fa-star-half-stroke text-warning display-6"></i>
+                <div class="flex-grow-1">
+                  <h5 class="fw-bold mb-1">Regular Customer Royalty Bonus</h5>
+                  <p class="small text-muted mb-0">Earn 5% points on every meal which can be redeemed instantly on checkout bills.</p>
+                </div>
+                <span class="badge bg-success">LOYALTY5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CUSTOMER PROFILE VIEW -->
+    <section id="view-profile" class="view-section">
+      <h2 class="fw-bold mb-4" data-translate-key="profile">My Customer Profile</h2>
+      
+      <div class="row g-4">
+        <!-- Profile Info Card -->
+        <div class="col-md-5">
+          <div class="glass-card p-4 text-center mb-4">
+            <div class="mx-auto rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mb-3" style="width: 100px; height: 100px;">
+              <i class="fa-solid fa-user fs-1"></i>
+            </div>
+            <h4 class="fw-bold" id="profile-card-name">Arun Swaminathan</h4>
+            <p class="text-secondary small mb-3" id="profile-card-email">arun.swami@gmail.com</p>
+            
+            <div class="border rounded p-3 bg-light d-flex justify-content-between align-items-center text-dark">
+              <span class="fw-bold small" data-translate-key="points">Loyalty Points:</span>
+              <span class="badge bg-primary fs-5" id="profile-card-points">350</span>
+            </div>
+          </div>
+
+          <!-- Edit Profile Form -->
+          <div class="glass-card p-4">
+            <h5 class="fw-bold mb-3">Update Personal Details</h5>
+            <form id="profile-edit-form">
+              <div class="mb-3">
+                <label class="form-label small fw-bold">Full Name</label>
+                <input type="text" id="profile-name-input" class="form-control form-control-sm" value="Arun Swaminathan">
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold">Email Address</label>
+                <input type="email" id="profile-email-input" class="form-control form-control-sm" value="arun.swami@gmail.com">
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold">Phone Number</label>
+                <input type="text" id="profile-phone-input" class="form-control form-control-sm" value="+91 98765 43210">
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold">Default Delivery Address</label>
+                <textarea id="profile-address-input" class="form-control form-control-sm" rows="3">Plot 42, 2nd Main Road, Besant Nagar, Chennai - 600090</textarea>
+              </div>
+              <button type="submit" class="btn btn-sm btn-primary-premium w-100">Save Changes</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Orders History -->
+        <div class="col-md-7">
+          <div class="glass-card p-4">
+            <h5 class="fw-bold mb-4 border-bottom pb-2">Order History & Receipts</h5>
+            <div id="profile-history-list">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. ADMIN DASHBOARD VIEW -->
+    <section id="view-admin" class="view-section">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
+        <div>
+          <h2 class="fw-bold mb-1" data-translate-key="admin">Admin Analytics Dashboard</h2>
+          <p class="text-muted small mb-0">System operations, sales metrics, and active delivery logs.</p>
+        </div>
+      </div>
+
+      <!-- Metrics Widgets -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="admin-card-metric d-flex align-items-center justify-content-between">
+            <div>
+              <p class="small text-muted mb-1" data-translate-key="revenue">Total Sales</p>
+              <h4 class="fw-bold mb-0 text-success" id="admin-total-revenue">₹0</h4>
+            </div>
+            <i class="fa-solid fa-money-bill-trend-up text-success fs-2 opacity-50"></i>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="admin-card-metric d-flex align-items-center justify-content-between">
+            <div>
+              <p class="small text-muted mb-1" data-translate-key="orders">Active Orders</p>
+              <h4 class="fw-bold mb-0 text-primary" id="admin-active-orders">0</h4>
+            </div>
+            <i class="fa-solid fa-truck-fast text-primary fs-2 opacity-50"></i>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="admin-card-metric d-flex align-items-center justify-content-between">
+            <div>
+              <p class="small text-muted mb-1">Feedback Score</p>
+              <h4 class="fw-bold mb-0 text-warning">4.8 / 5.0</h4>
+            </div>
+            <i class="fa-solid fa-star-half-stroke text-warning fs-2 opacity-50"></i>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="admin-card-metric d-flex align-items-center justify-content-between">
+            <div>
+              <p class="small text-muted mb-1">Total Users</p>
+              <h4 class="fw-bold mb-0 text-info">1.2K</h4>
+            </div>
+            <i class="fa-solid fa-users text-info fs-2 opacity-50"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts & Form Layout -->
+      <div class="row g-4 mb-4">
+        <!-- SVG Charts -->
+        <div class="col-lg-8">
+          <div class="glass-card p-4">
+            <h5 class="fw-bold mb-3">Revenue Analytics</h5>
+            <div class="chart-container" id="admin-chart-svg">
+              <!-- Rendered as dynamic SVG nodes by script.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Food Item Form Panel -->
+        <div class="col-lg-4">
+          <div class="glass-card p-4">
+            <h5 class="fw-bold mb-3">Add Food Item to Menu</h5>
+            <form id="admin-add-food-form">
+              <div class="mb-2">
+                <input type="text" id="add-food-name" class="form-control form-control-sm" placeholder="Food Name" required>
+              </div>
+              <div class="row g-2 mb-2">
+                <div class="col-6">
+                  <input type="number" id="add-food-price" class="form-control form-control-sm" placeholder="Original Price" required>
+                </div>
+                <div class="col-6">
+                  <input type="number" id="add-food-offer-price" class="form-control form-control-sm" placeholder="Offer Price">
+                </div>
+              </div>
+              <div class="row g-2 mb-2">
+                <div class="col-6">
+                  <select id="add-food-category" class="form-select form-select-sm">
+                    <option value="traditional">Traditional</option>
+                    <option value="veg">Veg Items</option>
+                    <option value="non-veg">Non Veg</option>
+                    <option value="sweets">Sweets</option>
+                    <option value="ice-cream">Ice Cream</option>
+                    <option value="juices">Juices</option>
+                    <option value="snacks">Snacks</option>
+                    <option value="desserts">Desserts</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <select id="add-food-veg" class="form-select form-select-sm">
+                    <option value="true">Veg Option</option>
+                    <option value="false">Non-Veg Option</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-2">
+                <input type="url" id="add-food-image" class="form-control form-control-sm" placeholder="Image URL (Unsplash link)">
+              </div>
+              <div class="mb-3">
+                <textarea id="add-food-desc" class="form-control form-control-sm" rows="2" placeholder="Description details..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-sm btn-primary-premium w-100">Add Item to Menu</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Manager Log Table -->
+      <div class="glass-card p-4">
+        <h5 class="fw-bold mb-4">Active System Orders Logs</h5>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead class="table-light">
+              <tr class="small">
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items Ordered</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Update Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-list">
+              <!-- Populated dynamically by script.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-top py-5 mt-5 bg-white text-dark no-print">
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+        <div class="col-md-4">
+          <h4 class="fw-bold font-premium text-primary mb-3">Keerthu Online Food Delivery</h4>
+          <p class="small text-muted">A premium Tamil Nadu food delivery startup serving mouthwatering, clean delicacies straight from local kitchens to your dining table.</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <h5 class="fw-bold mb-3">Follow Our Social Handles</h5>
+          <div class="d-flex justify-content-center gap-3">
+            <a href="https://facebook.com" target="_blank" class="btn btn-outline-secondary rounded-circle" style="width:40px; height:40px;"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" class="btn btn-outline-secondary rounded-circle" style="width:40px; height:40px;"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://whatsapp.com" target="_blank" class="btn btn-outline-secondary rounded-circle" style="width:40px; height:40px;"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://youtube.com" target="_blank" class="btn btn-outline-secondary rounded-circle" style="width:40px; height:40px;"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://twitter.com" target="_blank" class="btn btn-outline-secondary rounded-circle" style="width:40px; height:40px;"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="text-center">
+        <p class="small text-muted mb-0">&copy; 2026 Keerthu Online Food Delivery. All Rights Reserved. Made with ❤️ in Tamil Nadu.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= INVOICE PRINT ELEMENT (FOR WINDOWS OVERRIDE) ================= -->
+  <div id="billing-print-area"></div>
+
+  <!-- ================= SYSTEM NOTIFICATIONS OVERLAY ================= -->
+  <div class="toast-container" id="toast-notifications-container">
+    <!-- Populated by script.js toasts helper -->
+  </div>
+
+  <!-- JavaScript Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
